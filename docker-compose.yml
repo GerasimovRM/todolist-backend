@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    container_name: tasks_api
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=sqlite:////app/data/tasks.db
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
