@@ -15,6 +15,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
 
+RUN mkdir -p /app/data \
+    && rm -f /app/data/tasks.db
+
 RUN mkdir -p /app/data
 
 ENV DATABASE_URL=sqlite:////app/data/tasks.db
